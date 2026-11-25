@@ -25,6 +25,13 @@ ro.camerax.extensions.enabled=true
 # eUICC
 masterclear.allow_retain_esim_profiles_after_fdr=true
 
+# Memory Management Daemon (mmd)
+mmd.zram.enabled=true
+mmd.zram.size=75%
+mmd.zram.comp_algorithm=lz4
+mmd.zram.writeback.enabled=true
+mmd.zram.writeback.device_size=536870912
+
 # Remote Key Provisioning (RKP)
 remote_provisioning.enable_rkpd=true
 remote_provisioning.hostname=remoteprovisioning.googleapis.com
