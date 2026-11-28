@@ -46,6 +46,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2023-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
 # Audio
+$(call inherit-product-if-exists, hardware/dolby/dolby.mk)
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8650/audio/primary-hal
@@ -134,6 +135,8 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.config-V2-ndk.vendor
+
+$(call inherit-product-if-exists, vendor/nothing/camera/nothing-camera.mk)
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -227,7 +230,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.default \
     fstab.default.vendor_ramdisk \
-    fstab.zram.2g \
     init.asteroids.hw.rc \
     init.asteroids.nfc.sh \
     init.asteroids.rc \
@@ -324,10 +326,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
-    AsteroidsApertureDevOverlay \
-    AsteroidsApertureOverlay \
     AsteroidsEuiccOverlay \
     AsteroidsFrameworksOverlay \
+    AsteroidsLauncherOverlay \
     AsteroidsMainlineWifiOverlay \
     AsteroidsProMainlineWifiOverlay \
     AsteroidsProSettingsProviderOverlay \
@@ -353,6 +354,12 @@ PRODUCT_PACKAGES += \
     WifiResCommon_Vendor \
     WifiResMainlineTarget \
     WifiResTarget
+
+ifneq ($(TARGET_EXCLUDE_APERTURE),true)
+PRODUCT_PACKAGES += \
+    AsteroidsApertureDevOverlay \
+    AsteroidsApertureOverlay
+endif
 
 # Partitions
 PRODUCT_BUILD_RECOVERY_IMAGE := true

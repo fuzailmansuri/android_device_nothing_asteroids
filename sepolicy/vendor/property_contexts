@@ -10,6 +10,7 @@ vendor.nfc_model                       u:object_r:vendor_nfc_prop:s0
 
 # Nothing feature
 ro.vendor.nothing.          u:object_r:vendor_nothing_feature_prop:s0
+ro.vendor.glyph.            u:object_r:vendor_nothing_feature_prop:s0
 
 # Secure Element
 persist.vendor.se.reset      u:object_r:vendor_secure_element_prop:s0
