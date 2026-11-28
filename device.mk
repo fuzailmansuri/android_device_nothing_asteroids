@@ -213,9 +213,11 @@ PRODUCT_PACKAGES += \
     vulkan.pastel
 
 # Glyph
+$(call soong_config_set,nothing_glyph,device,phone3a)
 PRODUCT_PACKAGES += \
     ParanoidGlyphPhone3a \
-    GlyphAdapter
+    GlyphAdapter \
+    android.hardware.lights-service.glyph
 
 # HIDL
 PRODUCT_PACKAGES += \
