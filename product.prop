@@ -31,3 +31,16 @@ remote_provisioning.hostname=remoteprovisioning.googleapis.com
 
 # Thermal
 persist.sys.sltntc.enable=1
+
+# ZRAM (mmd)
+mmd.zram.enabled=true
+mmd.zram.size=75%
+mmd.zram.comp_algorithm=lz4
+mmd.zram.device_priority=32758
+mmd.zram.writeback.enabled=true
+mmd.zram.writeback.device_size=1073741824
+
+# Pixel feature props — Gboard system language model + theme
+ro.com.google.ime.system_lm_dir=/product/usr/share/ime/google/d3_lms
+ro.com.google.ime.theme_id=5
+ro.com.google.ime.bs_theme=true

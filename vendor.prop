@@ -188,3 +188,4 @@ vendor.vibrator.device=/dev/aac_richtap
 # Wi-Fi
 wifi.aware.interface=wifi-aware0
 
+ro.telephony.call_ring.multiple=false
