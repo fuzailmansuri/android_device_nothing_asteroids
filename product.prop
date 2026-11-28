@@ -22,6 +22,9 @@ bluetooth.device_id.vendor_id=0x001D
 # Camera
 ro.camerax.extensions.enabled=true
 
+# Display
+ro.surface_flinger.enable_sdr_dimming=true
+
 # eUICC
 masterclear.allow_retain_esim_profiles_after_fdr=true
 
@@ -44,3 +47,10 @@ mmd.zram.writeback.device_size=1073741824
 ro.com.google.ime.system_lm_dir=/product/usr/share/ime/google/d3_lms
 ro.com.google.ime.theme_id=5
 ro.com.google.ime.bs_theme=true
+ro.com.google.ime.corner_key_r=35
+ro.com.google.ime.kb_pad_port_r=2
+ro.com.google.ime.kb_pad_port_l=2
+ro.com.google.ime.kb_pad_port_b=1
+
+# OPA / Google Assistant eligibility
+ro.opa.eligible_device=true

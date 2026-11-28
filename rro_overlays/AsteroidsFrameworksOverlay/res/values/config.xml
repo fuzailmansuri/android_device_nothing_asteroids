@@ -197,7 +197,7 @@
     <!-- Screen brightness used to dim the screen while dozing in a very low power state.
          May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.05</item>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.09</item>
 
     <!-- Default screen brightness setting set.
          -2 is invalid so setting will resort to int value specified above.
@@ -342,4 +342,7 @@
 
      <!-- The amount to scale fullscreen snapshots for Overview and snapshot starting windows. -->
      <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
+
+    <!-- Flag indicating whether the surface flinger is inefficient at performing a blur. -->
+    <bool name="config_sf_slowBlur">false</bool>
 </resources>
