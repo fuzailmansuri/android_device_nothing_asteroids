@@ -24,3 +24,26 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=Asteroids \
     SystemDevice=Asteroids \
     SystemName=Asteroids
+
+# Lunaris
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.maintainer=fuzailmansuri
+
+WITH_GMS := true
+WITH_PIXEL_LAUNCHER := true
+TARGET_USE_GPHOTOS := true
+TARGET_USE_MAPS := true
+TARGET_USE_FILES := true
+TARGET_USE_GMAIL := true
+TARGET_USE_WALLPAPERS := true
+
+TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_CUSTOM_UDFPS := true
+BYPASS_CHARGE_SUPPORTED := true
+TARGET_ENABLE_BLUR := true
+TARGET_SUPPORTS_QUICK_TAP := true
+USE_REALITY_ENGINE := true
+SURFACE_FLINGER_BOOST := true
+
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
