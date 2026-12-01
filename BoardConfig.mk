@@ -88,6 +88,9 @@ TARGET_BOOTLOADER_BOARD_NAME := volcano
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
+# Camera
+-include vendor/nothing/camera/BoardConfigCamera.mk
+
 BOARD_INIT_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
