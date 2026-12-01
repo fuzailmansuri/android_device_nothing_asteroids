@@ -94,9 +94,11 @@ ro.vendor.fingerprint.sensor_location=540|2176|92
 
 # Graphics
 debug.angle.feature_overrides_enabled=preferLinearFilterForYUV:mapUnspecifiedColorSpaceToPassThrough
+debug.c2.use_dmabufheaps=1
 debug.graphics.game_default_frame_rate.disabled=0
 debug.hwui.target_cpu_time_percent=40
 debug.hwui.use_hint_manager=true
+graphics.gpu.profiler.support=true
 debug.sf.auto_latch_unsignaled=1
 debug.sf.early.app.duration=13666666
 debug.sf.early.sf.duration=12333333
