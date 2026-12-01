@@ -96,13 +96,11 @@ ro.vendor.fingerprint.sensor_location=540|2176|92
 debug.angle.feature_overrides_enabled=preferLinearFilterForYUV:mapUnspecifiedColorSpaceToPassThrough
 debug.graphics.game_default_frame_rate.disabled=0
 debug.hwui.target_cpu_time_percent=40
-debug.hwui.use_hint_manager=true
-debug.sf.auto_latch_unsignaled=1
+debug.sf.auto_latch_unsignaled=0
 debug.sf.early.app.duration=13666666
 debug.sf.early.sf.duration=12333333
 debug.sf.earlyGl.app.duration=13666666
 debug.sf.earlyGl.sf.duration=12333333
-debug.sf.enable_adpf_cpu_hint=true
 debug.sf.enable_gl_backpressure=0
 debug.sf.late.app.duration=13666666
 debug.sf.late.sf.duration=12333333
@@ -140,7 +138,6 @@ vendor.qc2audio.suspend.enabled=true
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
-vendor.perf.framepacing.enable=1
 
 # RIL
 persist.radio.multisim.config=dsds
@@ -153,10 +150,6 @@ persist.vendor.radio.sib16_support=1
 # Sensors
 persist.vendor.sensorhub.timeout_reset_threshold=20
 persist.vendor.sensors.enable.mag_filter=true
-
-# ScrollOptimizer
-persist.sys.perf.scroll_opt=true
-persist.sys.perf.scroll_opt.heavy_app=2
 
 # SoC
 ro.soc.manufacturer=QTI
