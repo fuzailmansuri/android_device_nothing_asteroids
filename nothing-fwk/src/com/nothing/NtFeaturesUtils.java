@@ -17,9 +17,10 @@ public class NtFeaturesUtils {
 
     static {
         final String fullProp = SystemProperties.get("ro.vendor.nothing.feature.base", "0");
-        final String productDiffProp = SystemProperties.get("ro.vendor.nothing.feature.diff.product." + Build.PRODUCT, "0");
-        final String deviceDiffProp = SystemProperties.get("ro.vendor.nothing.feature.diff.device." + Build.DEVICE, "0");
-        final String plusDiffProp = SystemProperties.get("ro.vendor.nothing.feature.diff.plus." + Build.DEVICE, "0");
+        final String productDiffProp = getDiffProp(
+                "product", Build.PRODUCT, getFallbackProductName());
+        final String deviceDiffProp = getDiffProp("device", Build.DEVICE, "Asteroids");
+        final String plusDiffProp = getDiffProp("plus", Build.DEVICE, "Asteroids");
 
         int bitsetSize = maxLength(replace(fullProp),replace(productDiffProp),replace(deviceDiffProp)) * 4;
 
@@ -29,6 +30,28 @@ public class NtFeaturesUtils {
         change(new BigInteger(replace(productDiffProp), 16));
         change(new BigInteger(replace(deviceDiffProp), 16));
         setPro(plusDiffProp);
+    }
+
+    private static String getDiffProp(String kind, String primaryKey, String fallbackKey) {
+        final String prefix = "ro.vendor.nothing.feature.diff." + kind + ".";
+        String value = primaryKey != null && !primaryKey.isEmpty()
+                ? SystemProperties.get(prefix + primaryKey, "")
+                : "";
+        if (value.isEmpty() && fallbackKey != null && !fallbackKey.isEmpty()) {
+            value = SystemProperties.get(prefix + fallbackKey, "");
+        }
+        return value.isEmpty() ? "0" : value;
+    }
+
+    private static String getFallbackProductName() {
+        String odmName = SystemProperties.get("ro.product.odm.name", "");
+        if (!odmName.isEmpty()
+                && !SystemProperties.get("ro.vendor.nothing.feature.diff.product." + odmName, "").isEmpty()) {
+            return odmName;
+        }
+        String sku = SystemProperties.get("ro.boot.hardware.sku", "");
+        if ("ProROW".equals(sku)) return "AsteroidsPro";
+        return sku.isEmpty() ? "" : ("Asteroids" + sku);
     }
 
     public static boolean isSupport(int... features) {
