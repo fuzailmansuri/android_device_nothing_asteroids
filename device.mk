@@ -104,8 +104,7 @@ PRODUCT_PACKAGES += \
     libvolumelistener \
     sound_trigger.primary.volcano
 
-$(call inherit-product, hardware/dolby/dolby.mk)
-
+$(call inherit-product, vendor/dolby/dolby-setup.mk)
 
 # Biometrics
 PRODUCT_PACKAGES += \
