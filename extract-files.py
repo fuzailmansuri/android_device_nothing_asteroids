@@ -67,6 +67,14 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libbinder_shim.so'),
     'vendor/bin/xtra-daemon': blob_fixup()
         .add_needed('libbinder_shim.so'),
+    (
+        'vendor/etc/media_codecs.xml',
+        'vendor/etc/media_codecs_volcano_v1.xml',
+    ): blob_fixup()
+        .regex_replace(
+            r'( *<Include href="media_codecs_)c2_audio(\.xml" />\r?\n)(?!.*dolby)',
+            r'\1c2_audio\2\1dolby_audio\2',
+        ),
     'vendor/lib64/libstfaceunlockppl.so': blob_fixup()
         .sig_replace(
             'fd 7b bd a9 fd 03 00 91 f3 53 01 a9 f4 03 00 aa f3 03 01 aa c0 0b 02 d0',

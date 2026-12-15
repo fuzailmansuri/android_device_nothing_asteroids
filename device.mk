@@ -168,6 +168,8 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.display.demura-service
 
+# Dolby
+$(call inherit-product, hardware/dolby/dolby.mk)
 
 # eUICC
 PRODUCT_COPY_FILES += \
