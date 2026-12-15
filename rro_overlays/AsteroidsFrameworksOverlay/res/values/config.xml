@@ -107,8 +107,6 @@
         <item>"/vendor/lib64/camera/components/com.qti.stats.pdlib.so"</item>
         <item>"/vendor/lib64/com.qti.feature2.hdr.so"</item>
         <item>"/vendor/lib64/com.qti.feature2.rawhdr.so"</item>
-        <item>"/vendor/lib64/libarcsoft_tfe_hdr.so"</item>
-        <item>"/vendor/lib64/libarcsoft_tfe_hdr_front.so"</item>
         <item>"/vendor/lib64/libcamxtintlessalgo.so"</item>
         <item>"/vendor/lib64/libipebpsstriping.so"</item>
         <item>"/vendor/lib64/libjpege.so"</item>
