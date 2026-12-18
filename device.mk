@@ -652,7 +652,14 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Soong
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    kernel/nothing/sm7635
+    kernel/nothing/sm7635 \
+    packages/apps/ParanoidGlyph \
+    packages/apps/GlyphAdapter
+
+# Glyph
+PRODUCT_PACKAGES += \
+    ParanoidGlyphPhone3a \
+    GlyphAdapter
 
 # Storage
 PRODUCT_CHARACTERISTICS := nosdcard
