@@ -203,7 +203,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.camerax.extensions.enabled=true
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    vendor.camera.aux.packagelist=com.nothing.camera,org.lineageos.aperture,org.lineageos.aperture.dev
+    vendor.camera.aux.packagelist=org.lineageos.aperture,org.codeaurora.snapcam,com.nothing.camera
 
 PRODUCT_VENDOR_PROPERTIES += \
     camera.disable_zsl_mode=1 \
@@ -343,7 +343,8 @@ PRODUCT_VENDOR_PROPERTIES += \
     debug.sf.early.sf.duration=10500000 \
     debug.sf.earlyGl.app.duration=13666666 \
     debug.sf.earlyGl.sf.duration=10500000 \
-    debug.sf.enable_gl_backpressure=1 \
+    debug.sf.enable_gl_backpressure=0 \
+    debug.sf.enable_adpf_cpu_hint=true \
     debug.sf.late.app.duration=13666666 \
     debug.sf.late.sf.duration=10500000 \
     debug.sf.predict_hwc_composition_strategy=0 \
@@ -608,6 +609,22 @@ BOOT_SECURITY_PATCH := 2025-12-05
 INIT_BOOT_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
+# SKU Properties
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/sku/build_EEA.prop:$(TARGET_COPY_OUT_ODM)/etc/build_EEA.prop \
+    $(LOCAL_PATH)/sku/build_IND.prop:$(TARGET_COPY_OUT_ODM)/etc/build_IND.prop \
+    $(LOCAL_PATH)/sku/build_JPN.prop:$(TARGET_COPY_OUT_ODM)/etc/build_JPN.prop \
+    $(LOCAL_PATH)/sku/build_TUR.prop:$(TARGET_COPY_OUT_ODM)/etc/build_TUR.prop \
+    $(LOCAL_PATH)/sku/build_ProEEA.prop:$(TARGET_COPY_OUT_ODM)/etc/build_ProEEA.prop \
+    $(LOCAL_PATH)/sku/build_ProIND.prop:$(TARGET_COPY_OUT_ODM)/etc/build_ProIND.prop \
+    $(LOCAL_PATH)/sku/build_ProROW.prop:$(TARGET_COPY_OUT_ODM)/etc/build_ProROW.prop \
+    $(LOCAL_PATH)/sku/build_ProTUR.prop:$(TARGET_COPY_OUT_ODM)/etc/build_ProTUR.prop
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.sltntc.enable=1 \
+    remote_provisioning.enable_rkpd=true \
+    remote_provisioning.hostname=remoteprovisioning.googleapis.com
+
 # Sensors
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_volcano/android.hardware.sensor.accelerometer.xml \
@@ -666,7 +683,8 @@ PRODUCT_PACKAGES += \
     telephony-ext
 
 PRODUCT_PACKAGES += \
-    qcrilNrDb_vendor
+    qcrilNrDb_vendor \
+    QtiTelephonyServiceCompat
 
 PRODUCT_BOOT_JARS += \
     nt-telephony-interface \
