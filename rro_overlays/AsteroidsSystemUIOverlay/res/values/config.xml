@@ -3,4 +3,7 @@
     <!-- Should we vibrate on an icon animation of the shelf. This should only be active if the
      vibrator is capable of subtle vibrations -->
     <bool name="config_vibrateOnIconAnimation">true</bool>
+
+    <!-- The panel has no memory, so AOD keeps redrawing it. Do that no faster than 60 Hz. -->
+    <integer name="config_keyguardMaxRefreshRate">60</integer>
 </resources>
