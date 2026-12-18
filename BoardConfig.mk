@@ -6,6 +6,9 @@
 DEVICE_PATH := device/nothing/asteroids
 
 include build/make/target/board/BoardConfigMainlineCommon.mk
+
+# Keep precompiled app code in the ROM itself: zips never carry system_other.
+BOARD_USES_SYSTEM_OTHER_ODEX :=
 include vendor/nothing/asteroids/BoardConfigVendor.mk
 
 BUILD_BROKEN_DUP_RULES := true
