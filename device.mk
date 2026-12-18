@@ -757,7 +757,8 @@ PRODUCT_COPY_FILES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator.service.nothing-rt_ics
+    android.hardware.vibrator.service.nothing-rt_ics \
+    AssistKey
 
 # Wi-Fi
 PRODUCT_COPY_FILES += \
