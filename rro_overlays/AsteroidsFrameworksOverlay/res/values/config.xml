@@ -339,4 +339,11 @@
 
      <!-- The amount to scale fullscreen snapshots for Overview and snapshot starting windows. -->
      <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
+
+    <!-- Per-level vibration scale factors for LOW / MEDIUM / HIGH -->
+    <string-array name="config_vibrationIntensityScaleFactors" translatable="false">
+        <item>0.5</item>
+        <item>0.8</item>
+        <item>1.0</item>
+    </string-array>
 </resources>
