@@ -96,7 +96,11 @@ public class NtFeaturesUtils {
     }
 
     private static void setPro(String str) {
-        if ("pro".equalsIgnoreCase(SystemProperties.get("ro.boot.pbid", "base"))) {
+        String pbid = SystemProperties.get("ro.vendor.nothing.pbid", "");
+        if (pbid.isEmpty()) {
+            pbid = SystemProperties.get("ro.boot.pbid", "base");
+        }
+        if ("pro".equalsIgnoreCase(pbid)) {
             change(new BigInteger(replace(str), 16));
         }
     }
