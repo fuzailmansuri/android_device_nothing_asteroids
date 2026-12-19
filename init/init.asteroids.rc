@@ -18,7 +18,6 @@ on post-fs-data
     chmod 0444 /data/vendor/camera/bokeh_caldata_tele_persist.bin
     chown cameraserver audio /data/vendor/camera/bokeh_caldata_tele_persist.bin
 
-    chmod 0777 /vendor/etc/camera
     copy /vendor/etc/camera/bokeh_caldata_uw_golden.bin /data/vendor/camera/bokeh_caldata_uw_golden.bin
     chmod 0444 /data/vendor/camera/bokeh_caldata_uw_golden.bin
     chown cameraserver audio /data/vendor/camera/bokeh_caldata_uw_golden.bin
