@@ -70,6 +70,14 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libbinder_shim.so'),
     'vendor/bin/xtra-daemon': blob_fixup()
         .add_needed('libbinder_shim.so'),
+    (
+        'vendor/etc/media_codecs.xml',
+        'vendor/etc/media_codecs_volcano_v1.xml',
+    ): blob_fixup()
+        .regex_replace(
+            r'( *<Include href="media_codecs_)c2_audio(\.xml" />\r?\n)(?!.*dolby)',
+            r'\1c2_audio\2\1dolby_audio\2',
+        ),
     'vendor/etc/seccomp_policy/wfdhdcphalservice.policy': blob_fixup()
         .add_line_if_missing('rt_tgsigqueueinfo: 1'),
     'vendor/lib64/libstfaceunlockppl.so': blob_fixup()
