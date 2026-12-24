@@ -15,7 +15,19 @@
     <screenBrightnessMap>
         <point>
             <value>0.0000</value>
-            <nits>7.0</nits>
+            <nits>2.0</nits>
+        </point>
+        <point>
+            <value>0.03272</value>
+            <nits>3.0</nits>
+        </point>
+        <point>
+            <value>0.08107</value>
+            <nits>6.0</nits>
+        </point>
+        <point>
+            <value>0.11038</value>
+            <nits>10.0</nits>
         </point>
         <point>
             <value>0.13459</value>
@@ -75,11 +87,11 @@
         </point>
         <point>
             <value>0.84074</value>
-            <nits>800.0</nits>
+            <nits>700.0</nits>
         </point>
         <point>
             <value>1.0</value>
-            <nits>1300.0</nits>
+            <nits>1174.0</nits>
         </point>
     </screenBrightnessMap>
 
@@ -88,8 +100,6 @@
         <transitionPoint>0.84074</transitionPoint>
         <!-- Minimum lux needed to enter high brightness mode. -->
         <minimumLux>7000</minimumLux>
-        <thermalStatusLimit>light</thermalStatusLimit>
-        <allowDefaultBrightnessOverride>true</allowDefaultBrightnessOverride>
         <timing>
             <!-- Window in which we restrict HBM. -->
             <timeWindowSecs>1800</timeWindowSecs>
@@ -146,28 +156,25 @@
             </point>
         </sdrHdrRatioMap>
     </highBrightnessMode>
+    <!-- Highest brightness allowed at each skin temperature status. -->
     <thermalThrottling>
-        <throttlingMap>
-            <map>
-                <thermalStatus>light</thermalStatus>
-                <brightness>0.84074</brightness> 
-            </map>
-            <map>
+        <brightnessThrottlingMap>
+            <brightnessThrottlingPoint>
                 <thermalStatus>moderate</thermalStatus>
                 <brightness>0.71959</brightness>
-            </map>
-            <map>
+            </brightnessThrottlingPoint>
+            <brightnessThrottlingPoint>
                 <thermalStatus>severe</thermalStatus>
                 <brightness>0.60503</brightness>
-            </map>
-            <map>
+            </brightnessThrottlingPoint>
+            <brightnessThrottlingPoint>
                 <thermalStatus>critical</thermalStatus>
                 <brightness>0.52614</brightness>
-            </map>
-            <map>
+            </brightnessThrottlingPoint>
+            <brightnessThrottlingPoint>
                 <thermalStatus>emergency</thermalStatus>
                 <brightness>0.36395</brightness>
-            </map>
-        </throttlingMap>
+            </brightnessThrottlingPoint>
+        </brightnessThrottlingMap>
     </thermalThrottling>
 </displayConfiguration>
