@@ -97,6 +97,11 @@ blob_fixups: blob_fixups_user_type = {
         .patch_file('audio/lvacfs_1mic_config.patch'),
     'vendor/etc/lvacfs_params/2mic/LVACFS_Configuration.txt': blob_fixup()
         .patch_file('audio/lvacfs_2mic_config.patch'),
+    'vendor/etc/thermal-engine.conf': blob_fixup()
+        .regex_replace(
+            r'(custom configuration\.\n)\Z',
+            r'\1[BATTERY_CHARGING_CTL]\nsensor sc_buck_ntc\n',
+        ),
     'vendor/lib64/libarcsoft_dark_vision_raw.so': blob_fixup()
         .clear_symbol_version('remote_register_buf')
         .clear_symbol_version('rpcmem_alloc')
