@@ -74,6 +74,13 @@ blob_fixups: blob_fixups_user_type = {
             r'( *<Include href="media_codecs_)c2_audio(\.xml" />\r?\n)(?!.*dolby)',
             r'\1c2_audio\2\1dolby_audio\2',
         ),
+    'vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy': blob_fixup()
+        .add_line_if_missing('getppid: 1')
+        .add_line_if_missing('setsockopt: 1')
+        .add_line_if_missing('uname: 1'),
+    'vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy': blob_fixup()
+        .add_line_if_missing('setsockopt: 1')
+        .add_line_if_missing('uname: 1'),
     'vendor/etc/seccomp_policy/wfdhdcphalservice.policy': blob_fixup()
         .add_line_if_missing('rt_tgsigqueueinfo: 1'),
     'vendor/lib64/libstfaceunlockppl.so': blob_fixup()
