@@ -27,7 +27,7 @@
         <value>3</value>
         <value>1</value>
     </array>
-    <array name="cpu.speeds.cluster0">
+    <array name="cpu.core_speeds.cluster0">
         <value>441600</value>
         <value>595200</value>
         <value>787200</value>
@@ -41,7 +41,7 @@
         <value>1708800</value>
         <value>1804800</value>
     </array>
-    <array name="cpu.speeds.cluster1">
+    <array name="cpu.core_speeds.cluster1">
         <value>480000</value>
         <value>633600</value>
         <value>787200</value>
@@ -60,12 +60,12 @@
         <value>2208000</value>
         <value>2400000</value>
     </array>
-    <array name="cpu.speeds.cluster2">
+    <array name="cpu.core_speeds.cluster2">
         <value>480000</value>
         <value>633600</value>
         <value>787200</value>
         <value>960000</value>
-        <value>1190400</value>
+        <value>1094400</value>
         <value>1209600</value>
         <value>1324800</value>
         <value>1459200</value>
@@ -76,7 +76,7 @@
         <value>2304000</value>
         <value>2496000</value>
     </array>
-    <array name="cpu.active.cluster0">
+    <array name="cpu.core_power.cluster0">
         <value>5</value>
         <value>6</value>
         <value>9</value>
@@ -90,7 +90,7 @@
         <value>32</value>
         <value>40</value>
     </array>
-    <array name="cpu.active.cluster1">
+    <array name="cpu.core_power.cluster1">
         <value>8</value>
         <value>12</value>
         <value>15</value>
@@ -109,7 +109,7 @@
         <value>93</value>
         <value>107</value>
     </array>
-    <array name="cpu.active.cluster2">
+    <array name="cpu.core_power.cluster2">
         <value>10</value>
         <value>14</value>
         <value>17</value>
